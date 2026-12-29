@@ -1,310 +1,152 @@
 @import "tailwindcss";
-@import "tw-animate-css";
-@import "shadcn/tailwind.css";
 
-/*
-  Design tokens — sober/professional palette: warm off-white neutrals
-  (close to Tailwind's "stone" scale) with a near-black accent, replacing
-  the earlier high-contrast yellow scheme. Light only — no dark mode.
-*/
-:root {
-  --background: #fbfbf9;
-  --on-background: #1c1917;
+/* Thème « classeur » : voir DESIGN.md. Clair uniquement. */
+:root{--paper:#faf9f6;--ink:#1c1716;--brick:#a92c27;--kraft:#e9e4da;--mute:#5f5752;--nav:64px;--tab:46px}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font:17px/1.55 var(--font-instrument-sans),system-ui,sans-serif;overflow-x:clip}
+/* grain de papier */
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opacity:.22;mix-blend-mode:multiply;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .4 0 0 0 0 .36 0 0 0 .7 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E")}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--brick);outline-offset:3px}
+.wrap{width:min(1180px,100% - 40px);margin-inline:auto}
+.mono{font:700 12px/1.4 var(--font-space-mono),monospace;letter-spacing:.08em;text-transform:uppercase}
+h1,h2,h3{font-family:var(--font-anton),Impact,sans-serif;font-weight:400;text-transform:uppercase;line-height:.95}
+.bar{position:sticky;top:0;z-index:40;height:var(--nav);background:var(--paper);border-bottom:1.5px solid var(--ink)}
+.bar .wrap{height:100%;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.bar nav{display:flex;gap:28px}
+.bar nav a,.brand{text-decoration:none}
+.bar nav a:hover{color:var(--brick)}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 22px;border:1.5px solid var(--ink);text-decoration:none;background:transparent;transition:background .2s,color .2s}
+.btn:hover{background:var(--ink);color:var(--paper)}
+.btn.main{background:var(--brick);border-color:var(--brick);color:#fff}
+.btn.main:hover{background:var(--ink);border-color:var(--ink)}
 
-  --surface: #f4f3ee;
-  --surface-dim: #ece9e2;
-  --surface-bright: #fbfbf9;
-  --surface-container-lowest: #ffffff;
-  --surface-container-low: #f7f6f0;
-  --surface-container: #f2efea;
-  --surface-container-high: #ece8e1;
-  --surface-container-highest: #e5e2da;
-  --surface-variant: #ece8e1;
+.hero{display:grid;grid-template-columns:1.5fr 1fr;gap:40px;align-items:center;padding:56px 0 72px}
+h1{font-size:clamp(76px,14vw,196px);line-height:.9}
+h1 span{display:block;overflow:hidden;padding-top:.06em}
+h1 i{display:block;font-style:normal}
+h1 span+span{color:var(--brick)}
+.lead{font-size:clamp(19px,2vw,25px);max-width:30ch;margin:28px 0;line-height:1.4}
+.actions{display:flex;flex-wrap:wrap;gap:12px}
+.polaroid{position:relative;background:#fff;padding:14px 14px 52px;box-shadow:0 18px 34px -18px #1c171666;transform:rotate(3deg);max-width:380px;justify-self:center}
+.polaroid img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;filter:grayscale(1)}
+.polaroid figcaption{position:absolute;left:14px;bottom:17px}
+.clip{position:absolute;top:-22px;left:34px;width:24px;height:64px;border:3px solid #8d8883;border-radius:14px}
+.clip::after{content:"";position:absolute;inset:8px 4px 4px;border:3px solid #8d8883;border-radius:10px}
 
-  --on-surface: #1c1917;
-  --on-surface-variant: #6b6661;
-  --on-surface-muted: #6b6661;
+.title{font-size:clamp(52px,9vw,120px);margin-bottom:12px}
+.sub{max-width:52ch;color:var(--mute);margin-bottom:40px}
+.folder{position:relative;margin-top:var(--tab);background:var(--bg);color:var(--fg);box-shadow:0 -10px 24px -16px #000a}
+.tab{position:absolute;bottom:calc(100% - 1px);left:var(--x);height:var(--tab);width:25%;min-width:150px;background:var(--bg);color:var(--fg);border:0;cursor:pointer;clip-path:polygon(0 100%,11% 12%,15% 0,85% 0,89% 12%,100% 100%)}
+.in{width:min(1180px,100% - 40px);margin-inline:auto;display:grid;grid-template-columns:1fr 1.25fr;gap:44px;padding:40px 0;height:100%;align-items:center}
+.folder h3{font-size:clamp(40px,5vw,68px);margin-bottom:14px}
+.folder dl{margin-top:22px;border:1.5px solid currentColor}
+.folder dl div{display:grid;grid-template-columns:96px 1fr;gap:12px;padding:10px 14px;border-top:1.5px solid currentColor;font-size:15px}
+.folder dl div:first-child{border-top:0}
+.folder dt{padding-top:2px}
+.shots{position:relative;min-width:0}
+.shots .pc{display:block;width:88%;border:8px solid #fff;box-shadow:0 20px 40px -18px #0009;transform:rotate(-1.5deg)}
+.shots .tel{position:absolute;right:0;bottom:-18px;width:26%;aspect-ratio:9/18;object-fit:cover;object-position:top;border:6px solid #fff;box-shadow:0 20px 40px -14px #000a;transform:rotate(3deg)}
+.empty{border:2px dashed currentColor;aspect-ratio:16/10;display:grid;place-items:center;text-align:center;padding:24px}
+.files{background:#fff;color:var(--ink);padding:26px;box-shadow:0 20px 40px -18px #0009;transform:rotate(-1deg)}
+.files li{list-style:none;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 0;border-top:1px dashed #b8b0a8;font:14px var(--font-space-mono),monospace}
+.files li span{color:var(--mute)}
+.f1{--bg:var(--brick);--fg:#fff;--x:0%}
+.f2{--bg:var(--kraft);--fg:var(--ink);--x:25%}
+.f3{--bg:var(--ink);--fg:#faf9f6;--x:50%}
+.f4{--bg:#bfa98a;--fg:var(--ink);--x:75%}
+.about{display:grid;grid-template-columns:1fr 1fr;gap:56px;padding:120px 0}
+.about h2{font-size:clamp(44px,6vw,80px)}
+.skills{margin-top:28px}
+.skills>div{display:grid;grid-template-columns:170px 1fr;gap:16px;padding:16px 0;border-top:1.5px solid var(--ink)}
+.foot{background:var(--ink);color:var(--paper);padding:88px 0 40px}
+.foot h2{font-size:clamp(56px,11vw,160px);margin-bottom:36px}
+.foot h2 em{font-style:normal;color:#8f867f}
+.foot .btn{border-color:var(--paper)}
+.foot .btn:hover{background:var(--paper);color:var(--ink)}
+.foot .btn.main{border-color:var(--brick)}
+.foot p{margin-top:64px;color:#a89f98}
 
-  --outline: #a39d94;
-  --outline-variant: #e5e2da;
-
-  /* Nothing in this codebase reads bare --primary/--secondary directly
-     (everything uses -container/on- variants below) except the shadcn
-     Button, added below — so these double as its brand-color input:
-     black accent for "default", a quiet neutral for "secondary". */
-  --primary: var(--primary-container);
-  --on-primary: #ffffff;
-  --primary-container: #1c1917;
-  --on-primary-container: #ffffff;
-
-  --secondary: #4a4542;
-  --on-secondary: #ffffff;
-  --secondary-container: #ece8e1;
-  --on-secondary-container: #4a4542;
-
-  --tertiary: #00696c;
-  --on-tertiary: #ffffff;
-  --tertiary-container: #13f8ff;
-  --on-tertiary-container: #006e72;
-
-  --error: #ba1a1a;
-  --on-error: #ffffff;
-  --error-container: #ffdad6;
-  --on-error-container: #93000a;
-
-  --inverse-surface: #2f3131;
-  --inverse-on-surface: #f1f1f1;
-  --inverse-primary: #7ba0dd;
-
-  --glass-bg: rgba(255, 255, 255, 0.8);
-  --glass-blur: 20px;
-  --dot-color: rgba(28, 25, 23, 0.05);
-
-  /*
-   * shadcn/ui semantic layer, wired to the tokens above instead of its
-   * own generic near-black/near-white defaults — so components pulled
-   * from the registry (Button, Card, Dialog, …) inherit this site's
-   * palette automatically rather than introducing a second one.
-   */
-  --foreground: var(--on-background);
-  --card: var(--surface-container);
-  --card-foreground: var(--on-surface);
-  --popover: var(--surface-container);
-  --popover-foreground: var(--on-surface);
-  /* Button "default" variant = our near-black brand accent (--primary-container). */
-  --primary-foreground: var(--on-primary-container);
-  --secondary-foreground: var(--on-surface);
-  --muted: var(--surface-container-high);
-  --muted-foreground: var(--on-surface-variant);
-  --accent: var(--surface-bright);
-  --accent-foreground: var(--on-surface);
-  --destructive: var(--error);
-  --border: var(--outline-variant);
-  --input: var(--outline-variant);
-  --ring: var(--primary-container);
-  --chart-1: oklch(0.87 0 0);
-  --chart-2: oklch(0.556 0 0);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
-  /* Matches --radius-control so shadcn components' rounded-* utilities
-     (derived from this) align with the nav/buttons elsewhere on the site. */
-  --radius: 5px;
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.205 0 0);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
+@media (max-width:999px){
+  .hero,.in,.about{grid-template-columns:1fr}
+  .in{gap:36px;padding:32px 0 48px}
+  .polaroid{max-width:300px}
+  
 }
-
-@theme inline {
-  --color-background: var(--background);
-  --color-on-background: var(--on-background);
-
-  --color-surface: var(--surface);
-  --color-surface-dim: var(--surface-dim);
-  --color-surface-bright: var(--surface-bright);
-  --color-surface-container-lowest: var(--surface-container-lowest);
-  --color-surface-container-low: var(--surface-container-low);
-  --color-surface-container: var(--surface-container);
-  --color-surface-container-high: var(--surface-container-high);
-  --color-surface-container-highest: var(--surface-container-highest);
-  --color-surface-variant: var(--surface-variant);
-
-  --color-on-surface: var(--on-surface);
-  --color-on-surface-variant: var(--on-surface-variant);
-  --color-on-surface-muted: var(--on-surface-muted);
-
-  --color-outline: var(--outline);
-  --color-outline-variant: var(--outline-variant);
-
-  --color-primary: var(--primary);
-  --color-on-primary: var(--on-primary);
-  --color-primary-container: var(--primary-container);
-  --color-on-primary-container: var(--on-primary-container);
-
-  --color-secondary: var(--secondary);
-  --color-on-secondary: var(--on-secondary);
-  --color-secondary-container: var(--secondary-container);
-  --color-on-secondary-container: var(--on-secondary-container);
-
-  --color-tertiary: var(--tertiary);
-  --color-on-tertiary: var(--on-tertiary);
-  --color-tertiary-container: var(--tertiary-container);
-  --color-on-tertiary-container: var(--on-tertiary-container);
-
-  --color-error: var(--error);
-  --color-on-error: var(--on-error);
-  --color-error-container: var(--error-container);
-  --color-on-error-container: var(--on-error-container);
-
-  --color-inverse-surface: var(--inverse-surface);
-  --color-inverse-on-surface: var(--inverse-on-surface);
-  --color-inverse-primary: var(--inverse-primary);
-
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-jetbrains-mono);
-  --font-heading: var(--font-sans);
-  /* Rounded, friendly geometric sans reserved for the Hero headline —
-     used as `font-heading-rounded`. Everything else keeps --font-heading. */
-  --font-heading-rounded: var(--font-poppins);
-  /* Serif accent for the Hero role line only — used as `font-serif-accent`. */
-  --font-serif-accent: var(--font-instrument-serif);
-  --color-sidebar-ring: var(--sidebar-ring);
-  --color-sidebar-border: var(--sidebar-border);
-  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-  --color-sidebar-accent: var(--sidebar-accent);
-  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-  --color-sidebar-primary: var(--sidebar-primary);
-  --color-sidebar-foreground: var(--sidebar-foreground);
-  --color-sidebar: var(--sidebar);
-  --color-chart-5: var(--chart-5);
-  --color-chart-4: var(--chart-4);
-  --color-chart-3: var(--chart-3);
-  --color-chart-2: var(--chart-2);
-  --color-chart-1: var(--chart-1);
-  --color-ring: var(--ring);
-  --color-input: var(--input);
-  --color-border: var(--border);
-  --color-destructive: var(--destructive);
-  --color-accent-foreground: var(--accent-foreground);
-  --color-accent: var(--accent);
-  --color-muted-foreground: var(--muted-foreground);
-  --color-muted: var(--muted);
-  --color-secondary-foreground: var(--secondary-foreground);
-  --color-primary-foreground: var(--primary-foreground);
-  --color-popover-foreground: var(--popover-foreground);
-  --color-popover: var(--popover);
-  --color-card-foreground: var(--card-foreground);
-  --color-card: var(--card);
-  --color-foreground: var(--foreground);
-  --radius-sm: calc(var(--radius) * 0.6);
-  --radius-md: calc(var(--radius) * 0.8);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) * 1.4);
-  --radius-2xl: calc(var(--radius) * 1.8);
-  --radius-3xl: calc(var(--radius) * 2.2);
-  --radius-4xl: calc(var(--radius) * 2.6);
+@media (max-width:700px){
+  .skills>div{grid-template-columns:1fr;gap:4px}
 }
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+.brand{display:flex;align-items:center;gap:10px}
+.logo{display:block;width:46px;height:30px;background:var(--brick);-webkit-mask:url(/logo.png) center/contain no-repeat;mask:url(/logo.png) center/contain no-repeat}
+.foot .logo{width:92px;height:60px;background:var(--paper);margin-bottom:28px}
+/* accueil : la promesse d'abord, le nom ensuite */
+h1{font-size:clamp(36px,4.6vw,66px);line-height:1.08;margin-top:14px}
+h1 span+span{color:var(--ink)}
+h1 span.hl{color:var(--brick)}
+.who{font-size:13px}
+/* les dossiers sont empilés au même endroit : l'onglet choisi passe devant */
+.deck{display:grid;padding-top:calc(var(--tab) + 42px)}
+.folder{grid-area:1/1;margin-top:0;transform-origin:top center;transition:transform .45s cubic-bezier(.2,.8,.2,1),filter .45s}
+.tab{width:25%;min-width:0;left:var(--x)}
+.folder:not(.front) .in{visibility:hidden}
+.folder:not(.front){filter:brightness(.94)}
+.folder:not(.front) .tab:hover{text-decoration:underline;text-underline-offset:4px}
+@media (min-width:1000px){.folder{min-height:600px}}
+@media (max-width:999px){.tab{left:var(--x);width:25%;font-size:10px;letter-spacing:.02em}}
+/* dossier kraft texturé */
+.f4,.f4 .tab{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='k'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.55 .75' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .28 0 0 0 0 .2 0 0 0 0 .12 0 0 0 1.5 -.45'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23k)'/%3E%3C/svg%3E")}
+.files{background:#efe7d8}
+.f4 .files li span{color:#4d453d}
+/* surligneur qui se trace à l'arrivée sur la section */
+mark{color:inherit;padding:.08em .18em;background:linear-gradient(var(--brick),var(--brick)) left center/0% 100% no-repeat;-webkit-box-decoration-break:clone;box-decoration-break:clone;transition:background-size 1.1s cubic-bezier(.6,0,.2,1) .2s,color .5s ease .65s}
+mark.on{background-size:100% 100%;color:#fff}
+.about p{font-size:21px;line-height:1.75}
+/* feuille pliée derrière l'accueil, sur toute la largeur */
+.hero{position:relative;isolation:isolate}
+.hero::before{content:"";position:absolute;z-index:-1;inset:0 auto 0 50%;width:100vw;transform:translateX(-50%);background:url(/papier.jpg) center/cover;border-bottom:1.5px solid var(--ink)}
+#projets{padding-top:56px}
+.foot .btn.main:hover{background:var(--paper);border-color:var(--paper);color:var(--ink)}
 
-/* Typography scale from DESIGN.md — used as `text-headline-xl`, etc.
-   Tailwind v4 pairs a --text-* size with its --text-*--line-height /
-   --letter-spacing / --font-weight companions automatically. */
-@theme {
-  /* Shared corner radius for the nav shell and solid buttons — deliberately
-     less rounded than Tailwind's `rounded-full` pill, per design feedback. */
-  --radius-control: 5px;
+/* accessibilité et confort */
+html{-webkit-tap-highlight-color:transparent}
+a,button{touch-action:manipulation}
+h1,h2,h3{text-wrap:balance}
+#contenu,#projets,#apropos,#contact{scroll-margin-top:var(--nav)}
+.skip{position:absolute;left:12px;top:-60px;z-index:60;background:var(--ink);color:var(--paper);padding:10px 16px}
+.skip:focus-visible{top:10px}
+.tab:hover{text-decoration:underline;text-underline-offset:4px}
+/* le découpage de l'onglet rogne le contour : le focus se voit par un souligné épais */
+.tab:focus-visible{outline:none;text-decoration:underline;text-decoration-thickness:4px;text-underline-offset:5px}
+.foot :focus-visible{outline-color:var(--paper)}
+.files ul{margin-top:16px}
+.front .in{animation:dossier .45s ease-out}
+@keyframes dossier{from{opacity:0;transform:translateY(28px)}}
+@media (prefers-reduced-motion:reduce){.front .in{animation:none}mark{transition:none}}
 
-  --text-headline-xl: 80px;
-  --text-headline-xl--line-height: 1.1;
-  --text-headline-xl--letter-spacing: -0.04em;
-  --text-headline-xl--font-weight: 800;
-
-  /* Hero-only mobile size — deliberately separate from
-     --text-headline-lg-mobile so bumping it doesn't also grow the h2s
-     that share that token across the other sections. */
-  --text-headline-xl-mobile: 44px;
-  --text-headline-xl-mobile--line-height: 1.15;
-  --text-headline-xl-mobile--letter-spacing: -0.03em;
-  --text-headline-xl-mobile--font-weight: 800;
-
-  --text-headline-lg: 40px;
-  --text-headline-lg--line-height: 1.2;
-  --text-headline-lg--letter-spacing: -0.02em;
-  --text-headline-lg--font-weight: 700;
-
-  --text-headline-lg-mobile: 32px;
-  --text-headline-lg-mobile--line-height: 1.2;
-  --text-headline-lg-mobile--letter-spacing: -0.02em;
-  --text-headline-lg-mobile--font-weight: 700;
-
-  --text-headline-md: 24px;
-  --text-headline-md--line-height: 1.3;
-  --text-headline-md--font-weight: 600;
-
-  --text-body-lg: 18px;
-  --text-body-lg--line-height: 1.6;
-  --text-body-lg--font-weight: 400;
-
-  --text-body-md: 16px;
-  --text-body-md--line-height: 1.6;
-  --text-body-md--font-weight: 400;
-
-  --text-label-mono: 12px;
-  --text-label-mono--line-height: 1;
-  --text-label-mono--letter-spacing: 0.1em;
-  --text-label-mono--font-weight: 500;
-
-  --text-label-caps: 11px;
-  --text-label-caps--line-height: 1;
-  --text-label-caps--letter-spacing: 0.05em;
-  --text-label-caps--font-weight: 700;
+/* menu : en ligne sur grand écran, fenêtre centrée sur mobile */
+.bar .wrap{display:grid;grid-template-columns:1fr auto 1fr}
+.bar .brand{justify-self:start}
+.bar nav{grid-column:2}
+.bar-end{grid-column:3;justify-self:end;display:flex;align-items:center;gap:10px}
+.burger,.menu-close{width:44px;height:44px;align-items:center;justify-content:center;border:1.5px solid var(--ink);background:transparent;cursor:pointer}
+.burger{display:none}
+.menu{margin:auto;padding:0;border:0;background:transparent;color:var(--ink);width:min(340px,100% - 40px);overscroll-behavior:contain}
+.menu::backdrop{background:rgb(28 23 22 / .35);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.menu[open]{animation:dossier .3s ease-out}
+.menu-card{background:var(--paper);border:1.5px solid var(--ink);box-shadow:0 30px 60px -20px #000a}
+.menu-head{display:flex;align-items:center;justify-content:space-between;padding:8px 8px 8px 22px;border-bottom:1.5px solid var(--ink)}
+.menu-close{display:flex;border-color:transparent}
+.menu nav{display:flex;flex-direction:column;padding:6px 0}
+.menu nav a{display:flex;align-items:center;justify-content:space-between;min-height:56px;padding:0 22px;font-size:18px;font-weight:500;text-decoration:none}
+.menu nav a+a{border-top:1px solid var(--kraft)}
+.menu nav a svg{width:18px;height:18px;color:var(--brick)}
+.menu nav a:active,.menu nav a:hover{color:var(--brick)}
+html:has(.menu[open]){overflow:hidden}
+@media (max-width:700px){
+  .bar .wrap{grid-template-columns:auto 1fr}
+  .bar-end{grid-column:2}
+  .bar nav{display:none}
+  .burger{display:flex}
 }
-
-body {
-  background-color: var(--color-background);
-  color: var(--color-on-background);
-  font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
-}
-
-/* Technical dot-grid backdrop, echoes the Stitch screen's canvas texture. */
-.bg-dot-grid {
-  background-image: radial-gradient(var(--dot-color) 1px, transparent 0);
-  background-size: 32px 32px;
-  background-position: -19px -19px;
-}
-
-/* Graph-paper hairline grid — same module size as .bg-dot-grid and the same
-   theme-aware tint, but full crossing lines instead of dots. Reserved for
-   the Hero so it reads as a distinct "blueprint" surface under the thesis
-   statement rather than competing with the dotted canvas everywhere else. */
-.bg-grid-lines {
-  background-image:
-    linear-gradient(90deg, var(--dot-color) 1px, transparent 1px),
-    linear-gradient(var(--dot-color) 1px, transparent 1px);
-  background-size: 60px 40px;
-}
-
-/* Randomized dot-noise texture (public/pattern-randomized.svg, user-supplied
-   — its own opaque white backing rect was stripped so it composites as a
-   transparent overlay). Tiled smaller than its native 2000×1500 so the grain
-   reads at a sensible density; opacity is set by the consumer, not baked in,
-   so it can be dialed to stay a faint texture rather than a graphic. */
-.bg-pattern-randomized {
-  background-image: url("/pattern-randomized.svg");
-  background-repeat: repeat;
-  background-size: 480px 360px;
-}
-
-.glass-panel {
-  background: var(--glass-bg);
-  backdrop-filter: blur(var(--glass-blur));
-  -webkit-backdrop-filter: blur(var(--glass-blur));
-  border: 1px solid var(--color-outline-variant);
-  border-color: color-mix(in oklab, var(--color-outline-variant) 40%, transparent);
-}
-
-.glow-hover {
-  transition:
-    box-shadow 0.3s ease,
-    border-color 0.3s ease;
-}
-.glow-hover:hover {
-  box-shadow: 0 0 20px 0 color-mix(in oklab, var(--color-primary-container) 25%, transparent);
-  border-color: var(--color-primary-container);
-}
-
-@layer base {
-  * {
-    @apply border-border outline-ring/50;
-  }
-  body {
-    @apply bg-background text-foreground;
-  }
-  html {
-    @apply font-sans;
-  }
-}
+@media (prefers-reduced-motion:reduce){.menu[open]{animation:none}}

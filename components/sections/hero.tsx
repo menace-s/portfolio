@@ -1,68 +1,47 @@
 import Image from "next/image";
-import { Button } from "../ui/button";
-import { Container } from "../layout/container";
-import { FadeIn } from "../ui/fade-in";
+import { HeroMotion } from "@/components/motion/hero-motion";
 import { hero, siteConfig } from "@/lib/site-config";
 
 export function Hero() {
+  const [first, second] = hero.title;
+
   return (
-    <section className="relative flex flex-col items-center gap-12 overflow-hidden bg-surface-container-high pt-40 pb-12 md:flex-row md:pt-48 md:pb-24">
-      <div className="bg-pattern-randomized pointer-events-none absolute inset-0 opacity-25" aria-hidden="true" />
-      <Container className="relative flex flex-col items-center gap-12 md:flex-row">
-        <div className="z-10 flex-1 space-y-8">
-          <FadeIn className="space-y-2">
-            <p className="text-label-mono text-on-surface-variant">
-              {hero.greeting}
-            </p>
-            <h1 className="font-heading-rounded text-on-surface">
-              <span className="text-headline-xl-mobile font-normal md:text-headline-xl">
-                {siteConfig.name},
-              </span>{" "}
-              <span className="block font-serif-accent text-[56px] leading-[1.05] font-bold text-indigo-800 italic md:text-[104px] md:leading-[1.05]">
-                {hero.role}
-              </span>
-            </h1>
-          </FadeIn>
-
-          <FadeIn delay={0.1}>
-            <p className="max-w-2xl text-label-mono text-on-surface-variant">
-              {hero.subtitle}
-            </p>
-          </FadeIn>
-
-          <FadeIn delay={0.2} className="flex flex-col gap-4 pt-4 sm:flex-row">
-            <Button
-              size="lg"
-              nativeButton={false}
-              className="h-11 rounded-control px-6 text-sm"
-              render={<a href={hero.primaryCta.href}>{hero.primaryCta.label}</a>}
-            />
-          </FadeIn>
+    <section className="wrap hero">
+      <div>
+        <p className="mono who">{hero.who}</p>
+        <h1>
+          <span>
+            <i>{first}</i>
+          </span>{" "}
+          <span className="hl">
+            <i>{second}</i>
+          </span>
+        </h1>
+        <p className="lead">{hero.lead}</p>
+        <div className="actions">
+          <a className="btn main mono" href={hero.primaryCta.href}>
+            {hero.primaryCta.label}
+          </a>
+          <a className="btn mono" href={hero.secondaryCta.href}>
+            {hero.secondaryCta.label}
+          </a>
         </div>
+      </div>
 
-        <FadeIn
-          delay={0.3}
-          className="flex w-full max-w-100 flex-1 justify-center md:justify-end"
-        >
-          {/* Polaroid frame: white card border (thick at the bottom, like a
-              real Polaroid's caption strip), slight permanent tilt, a "tape"
-              accent pinning the top-right corner. Static — no hover effect,
-              b/w on every breakpoint. */}
-          <div className="relative w-full max-w-sm rotate-8 rounded-sm bg-surface-container-lowest p-3 pb-10 shadow-xl">
-            <div className="absolute -top-3 right-6 h-5 w-16 rotate-6 rounded-xs bg-surface-container-high/80 shadow-sm" />
-            <div className="relative aspect-4/5 w-full overflow-hidden">
-              <Image
-                src="/philippe-aganh-hero.jpg"
-                alt={siteConfig.name}
-                fill
-                sizes="(min-width: 768px) 384px, 100vw"
-                priority
-                className="object-cover grayscale"
-              />
-            </div>
-          </div>
-        </FadeIn>
-      </Container>
+      <figure className="polaroid">
+        <span className="clip" aria-hidden="true" />
+        <Image
+          src={hero.photo.src}
+          alt={`Portrait de ${siteConfig.name}`}
+          width={977}
+          height={1067}
+          sizes="(min-width: 1000px) 380px, 300px"
+          loading="eager"
+          fetchPriority="high"
+        />
+        <figcaption className="mono">{hero.photo.caption}</figcaption>
+      </figure>
+      <HeroMotion />
     </section>
   );
 }
