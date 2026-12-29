@@ -150,3 +150,11 @@ html:has(.menu[open]){overflow:hidden}
   .burger{display:flex}
 }
 @media (prefers-reduced-motion:reduce){.menu[open]{animation:none}}
+
+/* iOS (WebKit) : la barre reste au-dessus du contenu qui défile.
+   - son propre calque d'affichage, pour ne pas être repeinte en retard
+   - un cache au-dessus d'elle, quand la barre du navigateur se replie ou sous l'encoche */
+.bar{transform:translateZ(0)}
+.bar::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:120px;background:var(--paper)}
+/* le grain en mode « multiply » sur toute la page perturbe l'ordre des calques sur mobile */
+@media (hover:none){body::after{mix-blend-mode:normal;opacity:.12}}
