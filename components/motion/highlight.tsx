@@ -15,7 +15,7 @@ export function Highlight({ children }: { children: ReactNode }) {
           observer.disconnect();
         }
       },
-      { rootMargin: "0px 0px -20% 0px", threshold: 0.6 },
+      { rootMargin: "0px 0px -10% 0px", threshold: 0.5 },
     );
     if (ref.current) observer.observe(ref.current);
     return () => observer.disconnect();
