@@ -155,3 +155,4 @@ html:has(.menu[open]){overflow:hidden}
    trouve tout en haut. Ce doit être la barre : pas de voile plein écran par-dessus. */
 html{background:var(--paper)}
 @media (hover:none){body::after{display:none}}
+.menu-card:focus{outline:none}

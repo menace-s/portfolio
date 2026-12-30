@@ -121,7 +121,6 @@ export const about = {
   skills: [
     { label: "Développement", value: "Next.js, Angular, Laravel, Spring Boot" },
     { label: "Tests", value: "Playwright, Appium, WebdriverIO" },
-    { label: "RPA", value: "UiPath" },
     { label: "Livraison", value: "Jenkins, GitHub, Docker" },
   ],
 };

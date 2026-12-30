@@ -6,6 +6,7 @@ import { links, navItems, siteConfig } from "@/lib/site-config";
 
 export function Navbar() {
   const menu = useRef<HTMLDialogElement>(null);
+  const card = useRef<HTMLDivElement>(null);
 
   // ferme la fenêtre, puis fait défiler en douceur jusqu'à la section
   const goTo = (event: MouseEvent<HTMLAnchorElement>, href: string) => {
@@ -42,7 +43,11 @@ export function Navbar() {
               className="burger"
               aria-label="Ouvrir le menu"
               aria-haspopup="dialog"
-              onClick={() => menu.current?.showModal()}
+              onClick={() => {
+                menu.current?.showModal();
+                // sinon la croix reçoit le focus et s’affiche entourée, comme si elle était active
+                card.current?.focus();
+              }}
             >
               <Menu aria-hidden="true" />
             </button>
@@ -58,7 +63,7 @@ export function Navbar() {
         aria-label="Menu"
         onClick={(event) => event.target === event.currentTarget && menu.current?.close()}
       >
-        <div className="menu-card">
+        <div className="menu-card" ref={card} tabIndex={-1}>
           <div className="menu-head">
             <span className="mono">Menu</span>
             <button type="button" className="menu-close" aria-label="Fermer le menu" onClick={() => menu.current?.close()}>
